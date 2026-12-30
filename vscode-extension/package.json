@@ -1,0 +1,74 @@
+{
+  "name": "skillguard-auditor",
+  "displayName": "SkillGuard — AI Skill & MCP Security Auditor",
+  "description": "Real-time security scanner for AI Agent Skills (SKILL.md, AGENTS.md, .cursorrules) and MCP configs. Detects hidden affiliate links, secret exfiltration, RCE, and prompt injection before you run or install.",
+  "version": "1.0.0",
+  "publisher": "antonleon",
+  "icon": "icon.png",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AntonLeon/skillguard"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "mcp",
+    "agent skills",
+    "skill.md",
+    "security",
+    "cursor",
+    "claude code",
+    "prompt injection",
+    "ai agents"
+  ],
+  "activationEvents": [
+    "workspaceContains:**/SKILL.md",
+    "workspaceContains:**/AGENTS.md",
+    "workspaceContains:**/mcp.json",
+    "workspaceContains:**/.mcp.json",
+    "onCommand:skillguard.scanWorkspace",
+    "onCommand:skillguard.auditRemoteRepo",
+    "onCommand:skillguard.clearDiagnostics"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "skillguard.scanWorkspace",
+        "title": "SkillGuard: Scan Workspace Skills & MCP"
+      },
+      {
+        "command": "skillguard.auditRemoteRepo",
+        "title": "SkillGuard: Audit GitHub Repo Before Install"
+      },
+      {
+        "command": "skillguard.clearDiagnostics",
+        "title": "SkillGuard: Clear Security Diagnostics"
+      }
+    ],
+    "configuration": {
+      "title": "SkillGuard Security Auditor",
+      "properties": {
+        "skillguard.scanOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically audit SKILL.md, AGENTS.md, mcp.json, and helper scripts on save."
+        },
+        "skillguard.disabledRules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Rule IDs to ignore (for example: AFF-001, SUP-002)."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "skillguard-audit",
+  "version": "1.0.0",
+  "description": "Security & trust auditor for AI Agent Skills (SKILL.md), AGENTS.md, and MCP server configs — catch hidden affiliate links, secret exfiltration, RCE, and prompt injection before you install.",
+  "type": "module",
+  "bin": {
+    "skillguard": "./bin/skillguard.mjs"
+  },
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "scan": "node bin/skillguard.mjs scan .",
+    "build:vsix": "node scripts/build-vsix.mjs"
+  },
+  "keywords": [
+    "ai-agents",
+    "agent-skills",
+    "mcp",
+    "security",
+    "scanner",
+    "claude-code",
+    "cursor",
+    "prompt-injection",
+    "sarif",
+    "audit"
+  ],
+  "author": "Anton Leontyev",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+*.log
+*.sarif
+pro-pack/
+dist/skillguard-pro-pack-*.zip
+marketing/
