@@ -19,7 +19,8 @@
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "scan": "node bin/skillguard.mjs scan .",
-    "build:vsix": "node scripts/build-vsix.mjs"
+    "build:vsix": "node scripts/build-vsix.mjs",
+    "build:chrome": "node scripts/build-chrome.mjs"
   },
   "keywords": [
     "ai-agents",

@@ -4,4 +4,6 @@ node_modules/
 *.sarif
 pro-pack/
 dist/skillguard-pro-pack-*.zip
+dist/skillguard-chrome-*.zip
+chrome-extension/scanner-browser.js
 marketing/

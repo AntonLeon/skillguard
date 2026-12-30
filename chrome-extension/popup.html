@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>SkillGuard — AI Skill & MCP Auditor</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; width: 400px; min-height: 460px;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: #090e1a; color: #e2e8f0; font-size: 13px;
+    }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 14px; background: #0f172a; border-bottom: 1px solid #1e293b;
+    }
+    .brand { font-weight: 800; font-size: 15px; color: #f8fafc; }
+    .pill {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4);
+    }
+    .pill.pro { background: rgba(16,185,129,0.18); color: #6ee7b7; border-color: rgba(16,185,129,0.5); }
+    .tabs { display: flex; border-bottom: 1px solid #1e293b; background: #0b1220; }
+    .tab {
+      flex: 1; padding: 9px 6px; text-align: center; cursor: pointer; font-weight: 600;
+      color: #94a3b8; border: none; background: transparent; border-bottom: 2px solid transparent;
+    }
+    .tab.active { color: #f8fafc; border-bottom-color: #38bdf8; }
+    main { padding: 14px; }
+    .pane { display: none; }
+    .pane.active { display: block; }
+    input, textarea, select {
+      width: 100%; background: #111827; border: 1px solid #1e293b; color: #f8fafc;
+      border-radius: 8px; padding: 8px 10px; font-size: 13px; font-family: inherit;
+    }
+    textarea { min-height: 110px; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; resize: vertical; }
+    .row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .btn {
+      background: #10b981; color: #052e16; border: none; border-radius: 8px;
+      padding: 8px 12px; font-weight: 700; cursor: pointer; font-size: 13px; white-space: nowrap;
+    }
+    .btn.sec { background: #1e293b; color: #e2e8f0; }
+    .btn:disabled { opacity: 0.5; cursor: wait; }
+    .summary {
+      background: #111827; border: 1px solid #1e293b; border-radius: 10px; padding: 12px;
+      margin: 10px 0; display: flex; justify-content: space-between; align-items: center;
+    }
+    .score { font-size: 22px; font-weight: 800; }
+    .verdict { padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 11px; }
+    .v-PASS { background: #064e3b; color: #6ee7b7; }
+    .v-REVIEW { background: #78350f; color: #fcd34d; }
+    .v-BLOCK { background: #7f1d1d; color: #fca5a5; }
+    .finding {
+      background: #111827; border: 1px solid #1e293b; border-radius: 8px;
+      padding: 9px 10px; margin-bottom: 8px;
+    }
+    .finding .head { font-weight: 700; color: #f8fafc; font-size: 12px; }
+    .finding .loc { font-family: monospace; color: #7dd3fc; font-size: 11px; margin-top: 2px; }
+    .finding .fix { color: #94a3b8; font-size: 11px; margin-top: 4px; }
+    .muted { color: #94a3b8; font-size: 12px; }
+    .err { color: #fca5a5; background: rgba(127,29,29,0.35); padding: 8px; border-radius: 8px; margin-top: 8px; }
+    label { display: block; font-size: 12px; color: #94a3b8; margin: 10px 0 4px; }
+    a { color: #38bdf8; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">🛡️ SkillGuard</div>
+    <span class="pill" id="planPill">FREE (22 rules)</span>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="repo">GitHub Audit</button>
+    <button class="tab" data-tab="paste">Quick Paste</button>
+    <button class="tab" data-tab="pro">Pro & Settings</button>
+  </div>
+
+  <main>
+    <section class="pane active" id="pane-repo">
+      <div class="row">
+        <input id="repoInput" type="text" placeholder="owner/repo (e.g. frankxai/agentic-income-skills)" />
+        <button class="btn" id="auditBtn">Audit</button>
+      </div>
+      <div class="muted" id="repoHint">Open any GitHub repo or type owner/repo to scan before installing.</div>
+      <div id="repoOutput"></div>
+    </section>
+
+    <section class="pane" id="pane-paste">
+      <div class="row">
+        <select id="pasteType">
+          <option value="SKILL.md">SKILL.md / AGENTS.md</option>
+          <option value="mcp.json">mcp.json / MCP config</option>
+          <option value="scripts/helper.sh">Shell / JS / Python script</option>
+          <option value="package.json">package.json</option>
+        </select>
+        <button class="btn" id="pasteBtn">Scan</button>
+      </div>
+      <textarea id="pasteInput" placeholder="Paste SKILL.md, mcp.json, or script contents here..."></textarea>
+      <div id="pasteOutput"></div>
+    </section>
+
+    <section class="pane" id="pane-pro">
+      <div class="finding">
+        <div class="head">⭐ SkillGuard Pro (34 rules + Export Reports)</div>
+        <div class="fix">Unlocks +12 Pro rules (Docker escape, wallet theft, TLS bypass, reverse shells, pull_request_target) and 1-click Markdown report export.</div>
+        <div style="margin-top:8px"><a id="buyProLink" href="#" target="_blank" rel="noopener">Get Pro License Key →</a></div>
+      </div>
+
+      <label for="licenseInput">Pro License Key</label>
+      <div class="row">
+        <input id="licenseInput" type="text" placeholder="Paste license key..." />
+        <button class="btn" id="activateBtn">Activate</button>
+      </div>
+      <div class="muted" id="licenseStatus"></div>
+
+      <label for="ghTokenInput">Optional GitHub PAT (raises API limit 60 → 5000 req/hr)</label>
+      <div class="row">
+        <input id="ghTokenInput" type="password" placeholder="ghp_... or github_pat_..." />
+        <button class="btn sec" id="saveTokenBtn">Save</button>
+      </div>
+      <div class="muted" id="tokenStatus"></div>
+    </section>
+  </main>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
