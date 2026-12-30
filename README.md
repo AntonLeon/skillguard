@@ -103,6 +103,16 @@ Place `skillguard.policy.json` in your repo root to silence specific rules:
 }
 ```
 
+## SkillGuard Pro / Team Pack
+
+Need enterprise coverage and compliance reporting? **SkillGuard Pro Pack v1.0** adds:
+- **+12 Pro security rules (34 total):** Docker socket escape, browser & git credential theft, crypto wallet/seed phrase patterns, TLS verification bypass, reverse shells, Markdown image exfiltration, and `pull_request_target` CI injection.
+- **Standalone HTML Audit Reports** (`--format html`) for team reviews and client handoffs.
+- **Bulk GitHub Repository Auditor** (`bulk-audit repos.txt`) to scan an entire list of skills/MCPs in one command.
+- **4 Ready Policy Presets** (`zero-trust`, `fintech`, `vibecoder`, `ci-balanced`) + pre-commit hook + packaged `.vsix`.
+
+👉 Get **SkillGuard Pro Pack** (1 900 ₽, instant delivery): https://vk.ru/market/product/skillguard-pro-pack-audit-bezopasnosti-ii-skillov-i-mcp-244624120-19477033
+
 ## License
 
 MIT © 2026 Anton Leontyev
