@@ -5,8 +5,8 @@
 
 export const EXTENSION_CONFIG = {
   version: "1.0.0",
-  // Replace with your LemonSqueezy / Gumroad / Lava.top / Boosty checkout link when live:
-  proCheckoutUrl: "https://vk.ru/market/product/skillguard-pro-pack-audit-bezopasnosti-ii-skillov-i-mcp-244624120-19477033",
+  // English product & checkout page (update with LemonSqueezy / Gumroad / Lava.top direct checkout when connected):
+  proCheckoutUrl: "https://antonleon.github.io/skillguard/#pricing",
   githubRepoUrl: "https://github.com/AntonLeon/skillguard",
   // Optional: set "lemonsqueezy" or "gumroad" + productId to enable online license validation
   licenseProvider: "lemonsqueezy",

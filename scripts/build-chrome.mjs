@@ -220,24 +220,43 @@ export async function auditGitHubRepo(repoSpec, options = {}) {
 function buildZip() {
   fs.mkdirSync(DIST_DIR, { recursive: true });
   const zipPath = path.join(DIST_DIR, "skillguard-chrome-v1.0.0.zip");
+  const firefoxZipPath = path.join(DIST_DIR, "skillguard-firefox-v1.0.0.zip");
   const py = `
-import zipfile, pathlib, sys
+import json, zipfile, pathlib, sys
 chrome_dir = pathlib.Path(sys.argv[1])
-out = pathlib.Path(sys.argv[2])
+out_chrome = pathlib.Path(sys.argv[2])
+out_firefox = pathlib.Path(sys.argv[3])
 files = [
     "manifest.json", "config.js", "background.js", "content-github.js",
     "popup.html", "popup.js", "scanner-browser.js",
     "icons/icon16.png", "icons/icon32.png", "icons/icon48.png", "icons/icon128.png",
 ]
-with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+with zipfile.ZipFile(out_chrome, "w", compression=zipfile.ZIP_DEFLATED) as zf:
     for rel in files:
         p = chrome_dir / rel
         if not p.exists():
             raise FileNotFoundError(f"Missing required extension file: {p}")
         zf.write(p, rel)
-print(f"CHROME ZIP BUILT: {out} ({out.stat().st_size} bytes, {len(files)} files)")
+print(f"CHROME/EDGE ZIP BUILT: {out_chrome} ({out_chrome.stat().st_size} bytes, {len(files)} files)")
+
+# Firefox AMO Manifest V3 package (adds browser_specific_settings.gecko + background.scripts)
+mf = json.loads((chrome_dir / "manifest.json").read_text(encoding="utf-8"))
+mf["browser_specific_settings"] = {
+    "gecko": {
+        "id": "skillguard@antonleon.github.io",
+        "strict_min_version": "121.0"
+    }
+}
+mf["background"] = {"scripts": ["background.js"], "type": "module"}
+with zipfile.ZipFile(out_firefox, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+    for rel in files:
+        if rel == "manifest.json":
+            zf.writestr("manifest.json", json.dumps(mf, indent=2) + "\\n")
+        else:
+            zf.write(chrome_dir / rel, rel)
+print(f"FIREFOX AMO ZIP BUILT: {out_firefox} ({out_firefox.stat().st_size} bytes, {len(files)} files)")
 `;
-  execFileSync("python3", ["-c", py, CHROME_DIR, zipPath], { stdio: "inherit" });
+  execFileSync("python3", ["-c", py, CHROME_DIR, zipPath, firefoxZipPath], { stdio: "inherit" });
   return zipPath;
 }
 

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — SkillGuard</title>
+  <style>
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#090e1a; color:#e2e8f0; line-height:1.65; }
+    .wrap { max-width:780px; margin:0 auto; padding:40px 20px; }
+    h1, h2 { color:#f8fafc; }
+    a { color:#38bdf8; }
+    li { margin:8px 0; color:#cbd5e1; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="./index.html">← Back to SkillGuard</a></p>
+    <h1>Privacy Policy — SkillGuard Browser Extension</h1>
+    <p><em>Effective Date: December 31, 2026</em></p>
+    <p>SkillGuard is built with strict privacy-first local execution:</p>
+    <ul>
+      <li><strong>No Telemetry or Analytics:</strong> SkillGuard does not collect browsing history, personal identifiers, crash logs, or usage analytics.</li>
+      <li><strong>Local Security Scanning:</strong> All security rules execute locally inside your browser. No repository files or pasted snippets are ever sent to a SkillGuard server.</li>
+      <li><strong>User-Initiated Network Requests Only:</strong>
+        <ul>
+          <li>When you click <em>Audit</em> on a GitHub repository, the extension fetches public repository metadata and raw text files directly from <code>api.github.com</code> and <code>raw.githubusercontent.com</code>.</li>
+          <li>If you enter a Pro license key, only the license key string is sent to the configured payment provider's validation endpoint (LemonSqueezy or Gumroad) or verified locally offline.</li>
+        </ul>
+      </li>
+      <li><strong>Local Storage:</strong> Optional settings (GitHub Personal Access Token, Pro status, and last audit summary) are stored strictly in local browser storage (<code>chrome.storage.local</code>).</li>
+    </ul>
+    <h2>Contact</h2>
+    <p>Questions or security disclosures: <a href="https://github.com/AntonLeon/skillguard/issues">github.com/AntonLeon/skillguard/issues</a></p>
+  </div>
+</body>
+</html>
