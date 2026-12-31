@@ -1,5 +1,5 @@
 name: "SkillGuard — AI Skill & MCP Security Auditor"
-description: "Scan SKILL.md, AGENTS.md, .cursorrules, and MCP configs for hidden affiliate links, secret exfiltration, RCE, and prompt injection."
+description: "Audit SKILL.md, AGENTS.md & MCP configs for hidden affiliate links, secret leaks, RCE & prompt injection"
 author: "Anton Leontyev"
 branding:
   icon: "shield"
