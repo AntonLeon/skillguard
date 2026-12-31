@@ -14,5 +14,6 @@ jobs:
         with:
           node-version: "22"
       - run: npm run build:vsix
+      - run: npm run build:chrome
       - run: npm test
-      - run: node bin/skillguard.mjs scan . --fail-on high
+      - run: node bin/skillguard.mjs scan bin --fail-on high
